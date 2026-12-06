@@ -4,7 +4,7 @@
 
 2,216 supermarket customers joined to their advertising responses with SQL, then explored in an interactive Tableau dashboard. Built for the LSE Data Analytics Career Accelerator (Course 1, Data Analytics for Business).
 
-**[Project page](https://mgonella-alt.github.io/2market-sql-tableau-analysis/)** · Tableau Public: *link coming soon* · [Full report (PDF)](report/2Market_Customer_Purchase_Analysis_Report.pdf)
+**[Project page](https://mgonella-alt.github.io/2market-sql-tableau-analysis/)** · **[Interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1)** · [Full report (PDF)](report/2Market_Customer_Purchase_Analysis_Report.pdf)
 
 ![2Market Tableau dashboard](images/tableau_dashboard.png)
 
@@ -60,14 +60,14 @@ python analysis/run_queries.py
 
 ## The Tableau dashboard
 
-[`tableau/2Market_Customer_Insights.twbx`](tableau/2Market_Customer_Insights.twbx) opens in Tableau Desktop or the free Tableau Public app. It has four linked views: total spend by age group, sales by country (map), product categories by spend, and customer count by age group. It also has age-group and product-category filters, and the product columns are pivoted so they can be compared side by side.
+**Live version: [Tableau Public](https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1).** The packaged workbook [`tableau/2Market_Customer_Insights.twbx`](tableau/2Market_Customer_Insights.twbx) opens in Tableau Desktop or the free Tableau Public app. It has four linked views: total spend by age group, sales by country (map), product categories by spend, and customer count by age group. It also has age-group and product-category filters, and the product columns are pivoted so they can be compared side by side.
 
 ## Data quality notes
 
 - **Impossible ages:** 3 customers have birth years of 1894–1901 (ages 124–131), almost certainly entry errors. They fall in the 75+ group.
 - **Joke marital statuses:** "Absurd" (2), "YOLO" (2) and "Alone" (3) appear alongside the real categories. They are kept in the SQL results and should be merged or excluded in a production report.
 - **Montenegro:** only 3 customers and 3,122 of spend with zero ad conversions, too few to draw conclusions.
-- **Dashboard fix to make:** the "Customer Count by Age Group" view counts rows after the product pivot, so each customer is counted six times (45–54 shows about 4,400 rather than the true 733). Counting distinct `ID` fixes it. The spend views are not affected.
+- **Dashboard fix (done):** the original "Customer Count by Age Group" view counted rows after the product pivot, so each customer appeared six times (45–54 showed about 4,400 rather than the true 733). The published Tableau Public version uses Count Distinct of `ID`. The `.twbx` in this repo is the original course submission. The spend views were never affected.
 
 ## Repository layout
 

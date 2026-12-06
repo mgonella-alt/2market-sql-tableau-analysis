@@ -48,7 +48,7 @@ footer{{margin-top:40px;color:var(--mute);font-size:13px}}footer a{{color:var(--
 <div class="eyebrow">Marketing analytics · SQL + Tableau</div>
 <h1>2Market: Customer and Advertising Analysis</h1>
 <p class="lede">Which customers spend the most at 2Market, and which advertising platform brings in leads in each market? 2,216 supermarket customers joined to their ad responses in SQL, then explored in a Tableau dashboard.</p>
-<div class="meta">Michael Gonella · LSE Data Analytics Career Accelerator, Course 1 · <a href="https://github.com/mgonella-alt/2market-sql-tableau-analysis">Repository</a> · <a href="report/2Market_Customer_Purchase_Analysis_Report.pdf">Report (PDF)</a> · <a href="tableau/2Market_Customer_Insights.twbx">Tableau workbook</a></div>
+<div class="meta">Michael Gonella · LSE Data Analytics Career Accelerator, Course 1 · <a href="https://github.com/mgonella-alt/2market-sql-tableau-analysis">Repository</a> · <a href="report/2Market_Customer_Purchase_Analysis_Report.pdf">Report (PDF)</a> · <a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1"><b>Interactive Tableau dashboard</b></a> · <a href="tableau/2Market_Customer_Insights.twbx">Tableau workbook</a></div>
 <div class="kpis">
 <div class="card kpi"><div class="l">Customers</div><div class="v">2,216</div><div class="s">8 countries</div></div>
 <div class="card kpi"><div class="l">Spain's share of spend</div><div class="v">49%</div><div class="s">659,557 of 1,345,279</div></div>
@@ -56,7 +56,7 @@ footer{{margin-top:40px;color:var(--mute);font-size:13px}}footer a{{color:var(--
 <div class="card kpi"><div class="l">Top-spending age group</div><div class="v">45–54</div><div class="s">733 customers · 28% of spend</div></div>
 </div>
 <h2>Tableau dashboard</h2>
-<div class="card"><img class="shot" src="images/tableau_dashboard.png" alt="2Market Customer Insights Tableau dashboard"><div class="sub" style="margin-top:8px">Built in Tableau: spend by age group, sales by country map, product categories by spend, customer count by age group, with age and product filters. Download the <a href="tableau/2Market_Customer_Insights.twbx">.twbx</a> to open it in the free Tableau Public app.</div></div>
+<div class="card"><img class="shot" src="images/tableau_dashboard.png" alt="2Market Customer Insights Tableau dashboard"><div class="sub" style="margin-top:8px">Built in Tableau: spend by age group, sales by country map, product categories by spend, customer count by age group, with age and product filters. <a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1"><b>Open the interactive version on Tableau Public</b></a>.</div></div>
 <h2>What the SQL shows</h2>
 <div class="grid">
 <div class="card full"><h3>Spend by country</h3><div class="sub">From <code>spend_and_leads_by_country</code>: total spend across six product categories</div><canvas id="c1" height="90"></canvas></div>
@@ -80,7 +80,7 @@ footer{{margin-top:40px;color:var(--mute);font-size:13px}}footer a{{color:var(--
 <li>3 customers have impossible birth years (ages 124–131), almost certainly entry errors.</li>
 <li>Marital status includes joke values "Absurd", "YOLO" and "Alone" (7 customers).</li>
 <li>Montenegro has only 3 customers, too few to draw conclusions.</li>
-<li>Dashboard fix: the customer-count view counts rows after the product pivot (6 per customer). Counting distinct IDs gives the true figures, e.g. 733 rather than about 4,400 for 45–54.</li>
+<li>Dashboard fix (done): the original customer-count view counted rows after the product pivot (6 per customer). The Tableau Public version uses Count Distinct of ID, e.g. 733 rather than about 4,400 for 45–54.</li>
 </ul></div>
 <p style="margin-top:18px"><span class="tag">SQL</span><span class="tag">CTEs</span><span class="tag">Window functions</span><span class="tag">Joins & views</span><span class="tag">Tableau</span><span class="tag">Excel cleaning</span></p>
 <footer>Data: fictional "2Market" supermarket dataset provided by the LSE Data Analytics Career Accelerator for Course 1 (DA101), received November 2025. Figures computed by running the SQL in <code>sql/</code> against the cleaned CSVs (<code>analysis/run_queries.py</code>).<br>Michael Gonella · <a href="https://github.com/mgonella-alt">GitHub</a> · <a href="https://www.linkedin.com/in/michael-gonella-37326a42">LinkedIn</a></footer>
