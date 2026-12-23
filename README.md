@@ -89,9 +89,10 @@ python analysis/build.py
 - **Impossible ages:** 3 customers have birth years of 1894–1901 (ages 124–131), almost certainly entry errors. They fall in the 75+ group.
 - **Joke marital statuses:** "Absurd" (2), "YOLO" (2) and "Alone" (3) appear alongside the real categories. They are kept in the SQL results and should be merged or excluded in a production report.
 - **Montenegro:** only 3 customers and 3,122 of spend and one ad conversion (bulk mail), too few to draw conclusions.
-- **Dashboard fix (done):** the original "Customer Count by Age Group" view counted rows after the product pivot, so each customer appeared six times (45–54 showed about 4,400 rather than the true 733). The published Tableau Public version uses Count Distinct of `ID`. The `.twbx` in this repo is the original course submission. This fault did not affect the spend views.
-- **Tableau map, still to fix:** the map colours Saudi Arabia instead of South Africa, because Tableau reads the country code `SA` that way. The amount is right (211,071) but the place is wrong.
-- **Tableau age filter, still to fix:** the spend-by-age chart only covers ages 20 to 80, so it leaves out 11 customers and 10,957 of spend. Its 75+ bar shows 89,319 and the full figure is 100,276.
+- **Tableau dashboard fixes:** the published Tableau Public version corrects three faults in the course submission. The `.twbx` in this repo is the original, so it still has them.
+  - Customer count by age counted rows after the product pivot, so each customer appeared six times (45–54 showed about 4,400 rather than 733). It now counts distinct `ID`s.
+  - The map coloured Saudi Arabia, because Tableau reads the country code `SA` that way. It now shows South Africa.
+  - Spend by age only covered ages 20 to 80, leaving out 11 customers and 10,957 of spend. The 75+ bar now shows the full 100,276.
 - **Mislabelled category:** `AmtComm` is commodities in the data dictionary. The Q3 query in script 02 labels it "Communication". The totals are correct.
 - **Conversions are not response rates:** the data does not record who was shown each ad, so the figures are conversions per customer, not per ad seen.
 - **No currency or period:** the data dictionary gives neither for spend, so none is shown.
