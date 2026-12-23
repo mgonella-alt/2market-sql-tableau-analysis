@@ -9,7 +9,9 @@ m.columns = [c.lower() for c in m.columns]; a.columns = [c.lower() for c in a.co
 m.to_sql("marketing_data", con, index=False); a.to_sql("ad_data", con, index=False)
 names = {"01": ["view_joined_ads", "sample_joined_rows", "spend_and_leads_by_country"],
          "02": ["q1b_top_platform_by_country", "q2a_leads_by_marital_status",
-                "q2b_top_platform_by_marital_status", "q3_product_spend_by_country"]}
+                "q2b_top_platform_by_marital_status", "q3_product_spend_by_country"],
+         "03": ["q4_spend_per_customer_by_age", "q5_income_fifths", "q6_children_at_home",
+                "q7_top_platform_all_five"]}
 out = root/"results"; out.mkdir(exist_ok=True)
 for f in sorted((root/"sql").glob("*.sql")):
     stmts = [s.strip() for s in f.read_text().split(";") if re.sub(r"--[^\n]*", "", s).strip()]

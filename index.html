@@ -1,48 +1,100 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2Market: Customer and Advertising Analysis (SQL + Tableau)</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2Market: Customer and Advertising Analysis</title>
+<meta name="description" content="Which customers spend the most at 2Market, and which advertising platforms bring them in? 2,216 supermarket customers in eight countries, joined to their ad responses in SQL.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2Market: Customer and Advertising Analysis">
+<meta property="og:description" content="Which customers spend the most at 2Market, and which advertising platforms bring them in? 2,216 supermarket customers in eight countries, joined to their ad responses in SQL.">
+<meta property="og:url" content="https://mgonella-alt.github.io/2market-sql-tableau-analysis/">
+<meta property="og:image" content="https://mgonella-alt.github.io/2market-sql-tableau-analysis/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d23;--mute:#5d6470;--line:#e3e6eb;--a:#2563eb;--b:#f97316;--c:#10b981}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
-.eyebrow{color:var(--a);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:30px;margin:6px 0 8px}h2{font-size:20px;margin:36px 0 12px}p.lede{color:var(--mute);max-width:760px;margin:0}
-.meta{color:var(--mute);font-size:13px;margin-top:10px}.meta a{color:var(--a)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.kpi .l{font-size:12px;color:var(--mute)}.kpi .v{font-size:26px;font-weight:700}.kpi .s{font-size:12px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
-.card h3{margin:0 0 2px;font-size:15px}.card .sub{font-size:12px;color:var(--mute);margin-bottom:8px}
-img.shot{width:100%;border-radius:8px;border:1px solid var(--line)}
-ul.f{margin:0;padding-left:18px}ul.f li{margin:6px 0}
-details{margin-top:10px}summary{cursor:pointer;color:var(--a);font-weight:600;font-size:14px}
-pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:12.5px}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
-footer{margin-top:40px;color:var(--mute);font-size:13px}footer a{color:var(--a)}
-@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<div class="eyebrow">Marketing analytics · SQL + Tableau</div>
-<h1>2Market: Customer and Advertising Analysis</h1>
-<p class="lede">Which customers spend the most at 2Market, and which advertising platform brings in leads in each market? 2,216 supermarket customers joined to their ad responses in SQL, then explored in a Tableau dashboard.</p>
-<div class="meta">Michael Gonella · LSE Data Analytics Career Accelerator, Course 1 · <a href="https://github.com/mgonella-alt/2market-sql-tableau-analysis">Repository</a> · <a href="report/2Market_Customer_Purchase_Analysis_Report.pdf">Report (PDF)</a> · <a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1"><b>Interactive Tableau dashboard</b></a> · <a href="tableau/2Market_Customer_Insights.twbx">Tableau workbook</a></div>
-<div class="kpis">
-<div class="card kpi"><div class="l">Customers</div><div class="v">2,216</div><div class="s">8 countries</div></div>
-<div class="card kpi"><div class="l">Spain's share of spend</div><div class="v">49%</div><div class="s">659,557 of 1,345,279</div></div>
-<div class="card kpi"><div class="l">Alcohol's share of spend</div><div class="v">50%</div><div class="s">meat is a further 28%</div></div>
-<div class="card kpi"><div class="l">Top-spending age group</div><div class="v">45–54</div><div class="s">733 customers · 28% of spend</div></div>
+:root{color-scheme:light;
+ --page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+ --accent:#257de0;--good:#006c10;--bad:#c23435;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--muted:#b9bec7;}
+:root[data-theme="dark"]{color-scheme:dark;
+ --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+ --accent:#338ced;--good:#53c556;--bad:#eb6263;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--muted:#4a4f57;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 48px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:1.85rem;font-weight:750;letter-spacing:-.01em;margin:4px 0 6px}
+.lede{color:var(--ink2);max-width:760px}
+.subtitle{font-size:1.15rem;font-weight:650;color:var(--accent);margin:-2px 0 8px}
+.meta{font-size:.8rem;color:var(--ink2);text-align:right}
+.meta a{color:var(--accent)}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.controls label{font-size:.8rem;color:var(--ink2);font-weight:600}
+select,button{font:inherit;font-size:.85rem;color:var(--ink);background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--axis)}
+.seg{display:inline-flex;border:1px solid var(--ring);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;border-radius:0;padding:7px 14px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.spacer{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 18px}
+.kpi .l{font-size:.78rem;color:var(--ink2);font-weight:600}
+.kpi .v{font-size:1.9rem;font-weight:750;margin-top:2px;letter-spacing:-.01em}
+.kpi .n{font-size:.78rem;color:var(--ink2);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 18px 14px;min-width:0}
+.card.span2{grid-column:span 2}
+.card h2{font-size:1rem;font-weight:700}
+.card .sub{font-size:.82rem;color:var(--ink2);margin:2px 0 10px}
+.card .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .tbtn{font-size:.72rem;padding:4px 9px;white-space:nowrap}
+.cv{position:relative;height:300px}
+.card.tall .cv{height:420px}
+.tbl{display:none;max-height:300px;overflow:auto}
+.card.showtable .tbl{display:block}.card.showtable .cv{display:none}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--ink2);font-weight:600;position:sticky;top:0;background:var(--surface)}
+td.num,th.num{text-align:right}
+.static .tbl{display:block;max-height:420px}
+section.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+section.notes .card ul{padding-left:18px;margin-top:8px}
+section.notes .card li{margin:6px 0;font-size:.9rem}
+footer{margin-top:22px;font-size:.78rem;color:var(--ink2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.grid,section.notes{grid-template-columns:1fr}.card.span2{grid-column:auto}.meta{text-align:left}}
+</style>
+<style>.lede a,.extra a{color:var(--accent)}.extra{margin-top:14px}.extra img{width:100%;border-radius:8px;border:1px solid var(--ring);margin-top:10px}.extra p{font-size:.9rem;margin-top:6px}.extra summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem;margin-top:10px}.extra pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:.78rem;margin-top:8px}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <div class="eyebrow">Marketing analytics · SQL + Tableau</div>
+  <h1>2Market: Customer and Advertising Analysis</h1>
+  
+  <p class="lede">Which customers spend the most at 2Market, and which advertising platforms bring them in? 2,216 supermarket customers in eight countries, joined to their ad responses in SQL.</p>
+  <p class="lede" style="margin-top:8px;font-size:.9rem"><a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1">Interactive Tableau dashboard</a> · <a href="deck/2market-sql-tableau-analysis-findings.pdf">Findings deck (PDF)</a> · <a href="report/2Market_Customer_Purchase_Analysis_Report.pdf">Coursework report (PDF)</a> · <a href="https://github.com/mgonella-alt/2market-sql-tableau-analysis">SQL and code</a></p>
+ </div>
+ <div class="meta">Michael Gonella &middot; Data Analytics Portfolio<br>Data: 2Market dataset (fictional), LSE Data Analytics Career Accelerator</div>
+</header>
+<div class="controls">
+ <label for="view">Market</label><select id="view"><option value="All markets">All markets</option><option value="Spain">Spain</option><option value="South Africa">South Africa</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="India">India</option><option value="Germany">Germany</option><option value="United States">United States</option></select>
+ <span class="spacer"></span>
+ <div class="seg" role="group" aria-label="Theme"><button id="tLight" aria-pressed="true">Light</button><button id="tDark" aria-pressed="false">Dark</button></div>
 </div>
-<h2>Tableau dashboard</h2>
-<div class="card"><img class="shot" src="images/tableau_dashboard.png" alt="2Market Customer Insights Tableau dashboard"><div class="sub" style="margin-top:8px">Built in Tableau: spend by age group, sales by country map, product categories by spend, customer count by age group, with age and product filters. <a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1"><b>Open the interactive version on Tableau Public</b></a>.</div></div>
-<h2>What the SQL shows</h2>
-<div class="grid">
-<div class="card full"><h3>Spend by country</h3><div class="sub">From <code>spend_and_leads_by_country</code>: total spend across six product categories</div><canvas id="c1" height="90"></canvas></div>
-<div class="card"><h3>Ad conversions by platform and country</h3><div class="sub">Twitter, Instagram and Facebook leads per market</div><canvas id="c2" height="230"></canvas></div>
-<div class="card"><h3>Ad conversions by marital status</h3><div class="sub">Q2a, excluding the joke categories (Absurd, YOLO, Alone)</div><canvas id="c3" height="230"></canvas></div>
-<div class="card"><h3>Top platform per country (Q1b)</h3><div class="sub">CTE + UNION ALL + RANK() OVER (PARTITION BY country)</div><table><thead><tr><th>country</th><th>most_effective_platform</th><th>total_leads</th></tr></thead><tbody><tr><td>AUS</td><td>Instagram</td><td>12</td></tr><tr><td>CA</td><td>Twitter</td><td>24</td></tr><tr><td>GER</td><td>Twitter</td><td>11</td></tr><tr><td>IND</td><td>Twitter</td><td>10</td></tr><tr><td>SA</td><td>Instagram</td><td>21</td></tr><tr><td>SP</td><td>Instagram</td><td>89</td></tr><tr><td>US</td><td>Facebook</td><td>7</td></tr></tbody></table></div>
-<div class="card"><h3>Top platform per marital status (Q2b)</h3><div class="sub">Same pattern, partitioned by marital status (joke categories excluded)</div><table><thead><tr><th>marital_status</th><th>most_effective_platform</th><th>total_leads</th></tr></thead><tbody><tr><td>Divorced</td><td>Twitter</td><td>18</td></tr><tr><td>Married</td><td>Instagram</td><td>66</td></tr><tr><td>Single</td><td>Twitter</td><td>32</td></tr><tr><td>Together</td><td>Instagram</td><td>44</td></tr><tr><td>Widow</td><td>Twitter</td><td>10</td></tr></tbody></table></div>
-</div>
-<details><summary>Show the Q1b query</summary><pre>-- Q1b: Most effective platform (highest leads) per country
+<div class="kpis" id="kpis"></div>
+<div class="grid" id="grid"></div>
+<section class="notes">
+ <div class="card"><h2>Key findings</h2><ul><li>Spain is half the business: 1,093 of 2,216 customers and 49% of spend. Alcohol (50%) and meat (28%) make up most of what customers buy.</li><li>Income marks out the big spenders: the top fifth by income spends 1,411 each and makes up 46% of all spend, against 2% from the lowest fifth. Customers without children at home spend 1,105 on average, those with children 408.</li><li>45–54s bring in the most money (28% of spend) only because there are 733 of them. Per customer they spend the least of any age group: 522, against 920 for those aged 75 and over.</li><li>Instagram and Facebook work on higher-income customers: 161 of 162 Instagram and 135 of 142 Facebook conversions come from the top 40% by income. Bulk mail converts at every income level.</li><li>No country has a proven best ad platform. In Spain, Instagram beats Twitter by 89 to 87, and in every market the gap is small enough to be chance (p = 0.61 or higher). Target by income and household, not by country.</li></ul></div>
+ <div class="card"><h2>Data &amp; method</h2><ul><li>Customer and ad tables joined one-to-one on ID in SQL (2,216 rows, none lost). The dashboard recomputes the SQL results in pandas, and build.py checks that the two match.</li><li>A conversion means a customer bought after responding to that ad. The data does not say who was shown each ad, so rates are per customer, not per ad seen.</li><li>Spend is the sum of six product categories. The data dictionary gives no currency or time period for it, so none is shown.</li><li>Three birth years (1894–1901) are entry errors, kept in 75+. Montenegro (3 customers) is counted in the totals but has no view of its own.</li></ul></div>
+</section>
+<div class="card extra"><h2>So what</h2><p>Showing Instagram and Facebook ads only to the 886 customers in the top 40% by income (about 58,494 and over) would cut the audience by 60% and still keep 296 of 304 conversions (97%). This assumes past conversions repeat and customers can be targeted by income or a close proxy.</p></div>
+<div class="card extra"><h2>The Tableau dashboard</h2><p>My original coursework dashboard, with age and product filters. <a href="https://public.tableau.com/app/profile/michael.gonella/viz/2MarketCustomerInsightsDashboard/Dashboard1">Open it on Tableau Public</a>. Two known faults: the map colours Saudi Arabia instead of South Africa, because Tableau reads the code SA that way, and the spend-by-age chart leaves out the 11 customers aged over 80.</p><img src="images/tableau_dashboard_live.png" alt="2Market Customer Insights dashboard in Tableau" loading="lazy"><details><summary>Show the SQL: top platform per country</summary><pre>-- Q1b: Most effective platform (highest leads) per country
 WITH platform_totals AS (
     SELECT country, &#x27;Twitter&#x27;   AS platform, SUM(twitter_ad)   AS total_leads
     FROM joined_ads
@@ -70,74 +122,74 @@ SELECT
     total_leads
 FROM ranked
 WHERE rnk = 1
-ORDER BY country;</pre></details>
-<details><summary>Show the join view</summary><pre>CREATE VIEW joined_ads AS
-SELECT
-    m.id,
-    m.country,
-    m.marital_status,
-    m.kidhome,
-    m.teenhome,
-    m.amtliq,
-    m.amtvege,
-    m.amtnonveg,
-    m.amtpes,
-    m.amtchocolates,
-    m.amtcomm,
-    a.twitter_ad,
-    a.instagram_ad,
-    a.facebook_ad
-FROM marketing_data AS m
-INNER JOIN ad_data AS a
-    ON m.id = a.id;
-
-SELECT
-    id,
-    country,
-    marital_status,
-    amtliq,
-    amtnonveg,
-    twitter_ad,
-    instagram_ad,
-    facebook_ad
-FROM joined_ads
-ORDER BY country, id
-LIMIT 20;
-
-SELECT
-    m.country,
-    SUM(m.amtliq + m.amtvege + m.amtnonveg
-        + m.amtpes + m.amtchocolates + m.amtcomm) AS total_spend,
-    SUM(a.twitter_ad)   AS twitter_leads,
-    SUM(a.instagram_ad) AS instagram_leads,
-    SUM(a.facebook_ad)  AS facebook_leads
-FROM marketing_data AS m
-INNER JOIN ad_data AS a
-    ON m.id = a.id
-GROUP BY m.country
-ORDER BY total_spend DESC;</pre></details>
-<h2>Findings</h2>
-<div class="card"><ul class="f">
-<li><b>Spain is half the business:</b> 1,093 customers (49%) and 49% of all spend. South Africa is second at 16%.</li>
-<li><b>Two categories drive revenue:</b> alcohol is 50% of spend and meat 28%. The other four categories share 22%.</li>
-<li><b>Middle age spends most:</b> the 45–64 band is 52% of spend. Under-35s are 61 customers and under 4%.</li>
-<li><b>No single best ad platform overall</b> (Twitter 164, bulk mail 163, Instagram 162, Facebook 142, brochure 30 conversions), <b>but it varies by market:</b> Instagram leads in Spain, South Africa and Australia, Twitter in Canada, Germany and India, Facebook only in the US.</li>
-<li><b>Recommendation:</b> split the social budget by market rather than using one global mix, and aim alcohol and meat promotions at the 45–64 band.</li>
-</ul></div>
-<h2>Data quality notes</h2>
-<div class="card"><ul class="f">
-<li>3 customers have impossible birth years (ages 124–131), almost certainly entry errors.</li>
-<li>Marital status includes joke values "Absurd", "YOLO" and "Alone" (7 customers).</li>
-<li>Montenegro has only 3 customers, too few to draw conclusions.</li>
-<li>Dashboard fix (done): the original customer-count view counted rows after the product pivot (6 per customer). The Tableau Public version uses Count Distinct of ID, e.g. 733 rather than about 4,400 for 45–54.</li>
-</ul></div>
-<p style="margin-top:18px"><span class="tag">SQL</span><span class="tag">CTEs</span><span class="tag">Window functions</span><span class="tag">Joins & views</span><span class="tag">Tableau</span><span class="tag">Excel cleaning</span></p>
-<footer>Data: fictional "2Market" supermarket dataset provided by the LSE Data Analytics Career Accelerator for Course 1 (DA101), received November 2025. Figures computed by running the SQL in <code>sql/</code> against the cleaned CSVs (<code>analysis/run_queries.py</code>).<br>Michael Gonella · <a href="https://github.com/mgonella-alt">GitHub</a> · <a href="https://www.linkedin.com/in/michael-gonella-37326a42">LinkedIn</a></footer>
+ORDER BY country;</pre></details></div>
+<footer><span>Built with Python (pandas) and Chart.js &middot; hover any chart for values, or switch it to a table.</span><span></span></footer>
 </div>
 <script>
-const D={"countries": ["Spain", "South Africa", "Canada", "Australia", "India", "Germany", "United States", "Montenegro"], "spend": [659557, 211071, 167403, 85576, 77806, 73198, 67546, 3122], "tw": [87, 20, 24, 6, 10, 11, 6, 0], "ig": [89, 21, 21, 12, 6, 8, 5, 0], "fb": [76, 20, 18, 7, 7, 7, 7, 0], "mar": ["Divorced", "Married", "Single", "Together", "Widow"], "mtw": [18, 62, 32, 42, 10], "mig": [13, 66, 31, 44, 7], "mfb": [12, 62, 30, 32, 5]};const A='#2563eb',B='#f97316',C='#10b981';
-Chart.defaults.font.family='Inter,Segoe UI,system-ui,sans-serif';Chart.defaults.color='#5d6470';
-new Chart(c1,{type:'bar',data:{labels:D.countries,datasets:[{label:'Total spend',data:D.spend,backgroundColor:A}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v.toLocaleString()}}}}});
-const g=(id,labels,tw,ig,fb)=>new Chart(id,{type:'bar',data:{labels,datasets:[{label:'Twitter',data:tw,backgroundColor:A},{label:'Instagram',data:ig,backgroundColor:B},{label:'Facebook',data:fb,backgroundColor:C}]},options:{plugins:{legend:{position:'bottom'}}}});
-g(c2,D.countries,D.tw,D.ig,D.fb);g(c3,D.mar,D.mtw,D.mig,D.mfb);
-</script></body></html>
+const SPEC={"defaultView":"All markets","views":{"All markets":{"kpis":[["Customers","2,216","8 countries, half in Spain"],["Total spend","1.35m","607 per customer"],["Converted by an ad","20.7%","459 customers, 661 conversions"],["Top income fifth","46% of spend","from 20% of customers"]],"charts":[{"type":"hbar","title":"Spend by country","sub":"Spain is 49% of spend","labels":["Spain","South Africa","Canada","Australia","India","Germany","United States","Montenegro"],"series":[{"name":"Spend","data":[659557.0,211071.0,167403.0,85576.0,77806.0,73198.0,67546.0,3122.0]}],"fmt":"num"},{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Chocolates","Vegetables"],"series":[{"name":"Spend","data":[676083.0,370063.0,97427.0,83405.0,59896.0,58405.0]}],"fmt":"num"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[49445.0,190847.0,382904.0,313575.0,308232.0,100276.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer by age group","sub":"Total spend divided by customers in the group","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Average spend","data":[810.5738,533.0922,522.3793,624.6514,680.4238,919.9633],"slot":2}],"fmt":"int"},{"type":"bar","title":"Average spend per customer by income","sub":"Customers sorted by income and split into five equal groups","labels":["Lowest fifth","2nd","3rd","4th","Highest fifth"],"series":[{"name":"Average spend","data":[73.2342,158.8375,442.0587,951.07,1411.3815],"slot":2}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[7.5829,10.5845,21.643,17.2196,2.8436]},{"name":"Children at home","data":[7.2647,6.1276,1.5793,2.0846,0.7581]}],"fmt":"dec1"},{"type":"bar","title":"Ad conversions per 100 customers by income","sub":"Each platform's conversions as a share of customers in the income group (brochure: 30 conversions in total, not shown)","labels":["Lowest fifth","2nd","3rd","4th","Highest fifth"],"series":[{"name":"Bulk mail","data":[7.4324,9.0293,7.9007,3.1603,9.2551],"slot":0},{"name":"Twitter","data":[0.0,1.8059,9.0293,11.2867,14.8984],"slot":1},{"name":"Instagram","data":[0.0,0.0,0.2257,3.8375,32.5056],"slot":2},{"name":"Facebook","data":[0.0,0.2257,1.3544,4.2889,26.1851],"slot":3}],"fmt":"dec1","span":2},{"type":"table","title":"Is the top ad platform really ahead?","sub":"All five platforms, conversions in brackets. A p-value above 0.05 means the lead could easily be chance (exact McNemar test).","columns":["Market","Customers","Top platform","Runner-up","Lead","p-value"],"rows":[["Spain",1093,"Instagram (89)","Twitter (87)",2,"0.92"],["South Africa",337,"Bulk mail (21)","Instagram (21)",0,"1.00"],["Canada",266,"Twitter (24)","Instagram (21)",3,"0.69"],["Australia",147,"Instagram (12)","Bulk mail (9)",3,"0.61"],["India",147,"Bulk mail (13)","Twitter (10)",3,"0.68"],["Germany",116,"Twitter (11)","Bulk mail (10)",1,"1.00"],["United States",107,"Bulk mail (8)","Facebook (7)",1,"1.00"],["All markets",2216,"Twitter (164)","Bulk mail (163)",1,"1.00"]],"colfmt":["text","int","text","text","int","raw"],"span":2}]},"Spain":{"kpis":[["Customers","1,093","49% of all customers"],["Total spend","659,557","49% of all spend"],["Average spend","603","607 across all markets"],["Converted by an ad","22.0%","240 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Chocolates","Vegetables"],"series":[{"name":"Spend","data":[336392.0,178409.0,46181.0,40153.0,30134.0,28288.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1104.6667,403.2023],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[21058.0,87005.0,174853.0,179877.0,145858.0,50906.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[29.0,177.0,351.0,267.0,216.0,53.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Instagram leads by 2 (p = 0.92, so not a clear winner)","labels":["Instagram","Twitter","Bulk mail","Facebook","Brochure"],"series":[{"name":"Conversions","data":[89.0,87.0,83.0,76.0,16.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[7.6923,11.2179,24.6795,18.2692,3.2051]},{"name":"Children at home","data":[7.5544,6.6581,1.5365,2.4328,0.7682]}],"fmt":"dec1"}]},"South Africa":{"kpis":[["Customers","337","15% of all customers"],["Total spend","211,071","16% of all spend"],["Average spend","626","607 across all markets"],["Converted by an ad","18.7%","63 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Chocolates","Vegetables"],"series":[{"name":"Spend","data":[105918.0,58398.0,15129.0,13670.0,9019.0,8937.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1160.1237,410.5792],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[12574.0,35722.0,51669.0,48174.0,51359.0,11573.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[11.0,61.0,102.0,82.0,66.0,15.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Bulk mail and Instagram tie on 21","labels":["Bulk mail","Instagram","Twitter","Facebook","Brochure"],"series":[{"name":"Conversions","data":[21.0,21.0,20.0,20.0,4.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[6.1856,12.3711,18.5567,16.4948,1.0309]},{"name":"Children at home","data":[6.25,3.3333,1.25,1.6667,1.25]}],"fmt":"dec1"}]},"Canada":{"kpis":[["Customers","266","12% of all customers"],["Total spend","167,403","12% of all spend"],["Average spend","629","607 across all markets"],["Converted by an ad","21.1%","56 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Vegetables","Chocolates"],"series":[{"name":"Spend","data":[84066.0,45925.0,12144.0,9980.0,7681.0,7607.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1146.8267,426.1309],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[6503.0,20779.0,51571.0,29160.0,50370.0,9020.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[7.0,32.0,97.0,55.0,66.0,9.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Twitter leads by 3 (p = 0.69, so not a clear winner)","labels":["Twitter","Instagram","Bulk mail","Facebook","Brochure"],"series":[{"name":"Conversions","data":[24.0,21.0,18.0,18.0,6.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[8.0,13.3333,21.3333,20.0,5.3333]},{"name":"Children at home","data":[6.2827,7.3298,2.6178,1.5707,1.0471]}],"fmt":"dec1"}]},"Australia":{"kpis":[["Customers","147","7% of all customers"],["Total spend","85,576","6% of all spend"],["Average spend","582","607 across all markets"],["Converted by an ad","15.0%","22 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 76% of spend","labels":["Alcohol","Meat","Commodities","Fish","Chocolates","Vegetables"],"series":[{"name":"Spend","data":[42752.0,22328.0,7132.0,5546.0,4129.0,3689.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1045.0811,426.4364],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[3344.0,9717.0,25764.0,15940.0,19675.0,11136.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[5.0,18.0,52.0,27.0,32.0,13.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Instagram leads by 3 (p = 0.61, so not a clear winner)","labels":["Instagram","Bulk mail","Facebook","Twitter","Brochure"],"series":[{"name":"Conversions","data":[12.0,9.0,7.0,6.0,0.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[8.1081,5.4054,21.6216,13.5135,0.0]},{"name":"Children at home","data":[5.4545,3.6364,3.6364,1.8182,0.0]}],"fmt":"dec1"}]},"India":{"kpis":[["Customers","147","7% of all customers"],["Total spend","77,806","6% of all spend"],["Average spend","529","607 across all markets"],["Converted by an ad","19.0%","28 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 77% of spend","labels":["Alcohol","Meat","Commodities","Fish","Vegetables","Chocolates"],"series":[{"name":"Spend","data":[36236.0,23729.0,6014.0,4818.0,3788.0,3221.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1064.5789,342.6789],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[2971.0,16994.0,27393.0,9908.0,15656.0,4884.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[4.0,34.0,51.0,27.0,26.0,5.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Bulk mail leads by 3 (p = 0.68, so not a clear winner)","labels":["Bulk mail","Twitter","Facebook","Instagram","Brochure"],"series":[{"name":"Conversions","data":[13.0,10.0,7.0,6.0,2.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[10.5263,10.5263,15.7895,15.7895,5.2632]},{"name":"Children at home","data":[8.2569,5.5046,0.0,0.9174,0.0]}],"fmt":"dec1"}]},"Germany":{"kpis":[["Customers","116","5% of all customers"],["Total spend","73,198","5% of all spend"],["Average spend","631","607 across all markets"],["Converted by an ad","24.1%","28 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Vegetables","Chocolates"],"series":[{"name":"Spend","data":[36776.0,20272.0,5768.0,4601.0,2980.0,2801.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[1126.2,370.3947],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[960.0,9583.0,27457.0,15856.0,13865.0,5477.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[1.0,17.0,46.0,23.0,24.0,5.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Twitter leads by 1 (p = 1.00, so not a clear winner)","labels":["Twitter","Bulk mail","Instagram","Facebook","Brochure"],"series":[{"name":"Conversions","data":[11.0,10.0,8.0,7.0,2.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[10.0,7.5,17.5,12.5,2.5]},{"name":"Children at home","data":[7.8947,10.5263,1.3158,2.6316,1.3158]}],"fmt":"dec1"}]},"United States":{"kpis":[["Customers","107","5% of all customers"],["Total spend","67,546","5% of all spend"],["Average spend","631","607 across all markets"],["Converted by an ad","19.6%","21 customers; 20.7% overall"]],"charts":[{"type":"hbar","title":"Spend by product category","sub":"Alcohol and meat are 78% of spend","labels":["Alcohol","Meat","Commodities","Fish","Vegetables","Chocolates"],"series":[{"name":"Spend","data":[32214.0,20185.0,4839.0,4411.0,3034.0,2863.0]}],"fmt":"num"},{"type":"bar","title":"Average spend per customer, by household","sub":"Children = any kids or teenagers at home","labels":["No children at home","Children at home"],"series":[{"name":"Average spend","data":[939.2121,493.9459],"slot":2}],"fmt":"int"},{"type":"bar","title":"Total spend by age group","sub":"All customers in each group added up","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Total spend","data":[777.0,11047.0,23207.0,14660.0,11449.0,6406.0]}],"fmt":"num"},{"type":"bar","title":"Customers by age group","sub":"Number of customers","labels":["25–34","35–44","45–54","55–64","65–74","75+"],"series":[{"name":"Customers","data":[3.0,19.0,33.0,21.0,23.0,8.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions by platform","sub":"Bulk mail leads by 1 (p = 1.00, so not a clear winner)","labels":["Bulk mail","Facebook","Twitter","Instagram","Brochure"],"series":[{"name":"Conversions","data":[8.0,7.0,6.0,5.0,0.0]}],"fmt":"int"},{"type":"bar","title":"Ad conversions per 100 customers, by household","sub":"Share of each group that converted from each platform","labels":["Bulk mail","Twitter","Instagram","Facebook","Brochure"],"series":[{"name":"No children at home","data":[3.0303,3.0303,15.1515,15.1515,0.0]},{"name":"Children at home","data":[9.4595,6.7568,0.0,2.7027,0.0]}],"fmt":"dec1"}]}}};
+const SLOTS=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const charts={};
+function fmt(v,f){if(v===null||v===undefined||Number.isNaN(v))return '–';
+ const a=Math.abs(v);
+ const short=(x,p)=>a>=1e9?(x/1e9).toFixed(1)+'bn':a>=1e6?(x/1e6).toFixed(1)+'m':a>=1e4?(x/1e3).toFixed(0)+'k':x.toLocaleString('en-GB',{maximumFractionDigits:p});
+ switch(f){case 'gbp':return '£'+short(v,0);case 'usd':return '$'+short(v,0);case 'eur':return '€'+short(v,0);
+  case 'usdm':return '$'+v.toLocaleString('en-GB',{maximumFractionDigits:0})+'m';
+  case 'pct':return v.toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
+  case 'dec1':return v.toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+  case 'dec2':return v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  case 'gbpf':return '£'+Math.round(v).toLocaleString('en-GB');case 'usdf':return '$'+Math.round(v).toLocaleString('en-GB');case 'eurf':return '€'+Math.round(v).toLocaleString('en-GB');
+  case 'int':return Math.round(v).toLocaleString('en-GB');
+  case 'year':case 'raw':return String(v);
+  default:return short(v,1);}}
+function colorFor(c,i,s){if(s.color==='muted')return css('--muted');const k=(s.slot!==undefined?s.slot:i);return css(SLOTS[k%8]);}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function tableHTML(c){
+ if(c.type==='table'){let h='<table><thead><tr>'+c.columns.map((k,j)=>`<th class="${c.colfmt&&c.colfmt[j]&&c.colfmt[j]!=='text'?'num':''}">${esc(k)}</th>`).join('')+'</tr></thead><tbody>';
+  c.rows.forEach(r=>{h+='<tr>'+r.map((v,j)=>{const f=c.colfmt?c.colfmt[j]:'text';return f&&f!=='text'?`<td class="num">${fmt(v,f)}</td>`:`<td>${esc(v)}</td>`}).join('')+'</tr>'});return h+'</tbody></table>';}
+ if(c.type==='scatter'){let h=`<table><thead><tr><th>${esc(c.pointLabel||'Point')}</th><th class="num">${esc(c.xTitle||'x')}</th><th class="num">${esc(c.yTitle||'y')}</th></tr></thead><tbody>`;
+  c.series.forEach(s=>s.points.forEach(p=>{h+=`<tr><td>${esc(p.label||s.name)}</td><td class="num">${fmt(p.x,c.xfmt)}</td><td class="num">${fmt(p.y,c.fmt)}</td></tr>`}));return h+'</tbody></table>';}
+ let h='<table><thead><tr><th>'+esc(c.catTitle||'')+'</th>'+c.series.map(s=>`<th class="num">${esc(s.name)}</th>`).join('')+'</tr></thead><tbody>';
+ c.labels.forEach((l,i)=>{h+=`<tr><td>${esc(l)}</td>`+c.series.map(s=>`<td class="num">${fmt(s.data[i],c.fmt)}</td>`).join('')+'</tr>'});return h+'</tbody></table>';}
+function build(c,el){
+ const grid=css('--grid'),ink2=css('--ink2'),axis=css('--axis'),surface=css('--surface');
+ const horiz=c.type==='hbar', stacked=!!c.stacked, multi=(c.series||[]).length>1;
+ let type=c.type==='hbar'||c.type==='bar'?'bar':c.type;
+ const ds=(c.series||[]).map((s,i)=>{const col=colorFor(c,i,s);
+  if(type==='scatter')return{label:s.name,data:s.points,backgroundColor:col+'cc',borderColor:surface,borderWidth:1,pointRadius:c.r||4.5,pointHoverRadius:7};
+  if(type==='line')return{label:s.name,data:s.data,borderColor:col,backgroundColor:col,borderWidth:2,pointRadius:c.points===false?0:(c.labels.length>40?0:3),pointHoverRadius:5,tension:0,spanGaps:true,fill:false};
+  return{label:s.name,data:s.data,backgroundColor:s.colors?s.colors.map(k=>k==='muted'?css('--muted'):css(SLOTS[k%8])):col,borderRadius:stacked?0:4,borderSkipped:horiz?'left':'bottom',borderColor:surface,borderWidth:stacked?{top:horiz?0:2,right:horiz?2:0}:0,maxBarThickness:c.thick||28,categoryPercentage:.78,barPercentage:multi&&!stacked?.92:.8};});
+ const valAxis={grid:{color:grid,drawTicks:false},border:{display:false},ticks:{color:ink2,padding:6,precision:(c.fmt==='int'?0:undefined),callback:v=>fmt(v,c.fmt)},stacked,beginAtZero:c.zero!==false,title:{display:!!c.yTitle,text:c.yTitle||'',color:ink2}};
+ if(c.yMax!==undefined)valAxis.max=c.yMax; if(c.yMin!==undefined)valAxis.min=c.yMin;
+ const catAxis={grid:{display:false},border:{color:axis},ticks:{color:ink2,autoSkip:!horiz&&c.labels&&c.labels.length>14,maxRotation:0,font:{size:11}},stacked,title:{display:!!c.xTitle&&type!=='scatter',text:c.xTitle||'',color:ink2}};
+ let scales=horiz?{x:valAxis,y:catAxis}:{x:catAxis,y:valAxis};
+ if(type==='scatter'){scales={x:{type:'linear',grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>fmt(v,c.xfmt)},title:{display:true,text:c.xTitle,color:ink2},min:c.xMin,max:c.xMaxV},y:{grid:{color:grid},border:{display:false},ticks:{color:ink2,callback:v=>fmt(v,c.fmt)},title:{display:true,text:c.yTitle,color:ink2},min:c.yMin,max:c.yMax}};}
+ if(c.type==='line'&&c.yMin!==undefined)scales.y.beginAtZero=false;
+ const cfg={type,data:{labels:c.labels,datasets:ds},options:{indexAxis:horiz?'y':'x',maintainAspectRatio:false,animation:{duration:350},
+  interaction:type==='line'?{mode:'index',intersect:false}:{mode:'nearest',intersect:type==='scatter'},
+  plugins:{legend:{display:multi||!!c.legend,position:'top',align:'start',labels:{color:ink2,boxWidth:10,boxHeight:10,useBorderRadius:true,borderRadius:2,font:{size:12}}},
+   tooltip:{backgroundColor:css('--ink'),titleColor:css('--surface'),bodyColor:css('--surface'),padding:10,cornerRadius:8,
+    callbacks:{label:ctx=>{if(type==='scatter'){const p=ctx.raw;return (p.label?p.label+': ':'')+`${c.xTitle} ${fmt(p.x,c.xfmt)}, ${c.yTitle} ${fmt(p.y,c.fmt)}`;}
+     return (multi?ctx.dataset.label+': ':'')+fmt(horiz?ctx.parsed.x:ctx.parsed.y,c.fmt)+(c.suffix||'');}}}},scales}};
+ if(type==='line')cfg.options.plugins.tooltip.callbacks.title=items=>items[0].label;
+ return new Chart(el,cfg);}
+let current=SPEC.defaultView;
+function render(){const v=SPEC.views[current];
+ document.getElementById('kpis').innerHTML=v.kpis.map(k=>`<div class="kpi"><div class="l">${esc(k[0])}</div><div class="v">${esc(k[1])}</div><div class="n">${esc(k[2]||'')}</div></div>`).join('');
+ Object.values(charts).forEach(ch=>ch.destroy());
+ const g=document.getElementById('grid');g.innerHTML='';
+ v.charts.forEach((c,i)=>{const d=document.createElement('div');d.className='card'+(c.span===2?' span2':'')+(c.tall?' tall':'')+(c.type==='table'?' static':'');
+  d.innerHTML=`<div class="head"><div><h2>${esc(c.title)}</h2><div class="sub">${esc(c.sub||'')}</div></div>${c.type==='table'?'':'<button class="tbtn" aria-pressed="false">Table</button>'}</div>`+(c.type==='table'?'':'<div class="cv"><canvas role="img" aria-label="'+esc(c.title)+'"></canvas></div>')+`<div class="tbl">${tableHTML(c)}</div>`;
+  g.appendChild(d);
+  if(c.type==='hbar'&&c.labels.length>12)d.querySelector('.cv').style.height=Math.max(300,c.labels.length*19+60)+'px';
+  if(c.type!=='table'){charts[i]=build(c,d.querySelector('canvas'));
+   const b=d.querySelector('.tbtn');b.onclick=()=>{const on=d.classList.toggle('showtable');b.textContent=on?'Chart':'Table';b.setAttribute('aria-pressed',on)};}});}
+function setTheme(t){document.documentElement.dataset.theme=t;document.getElementById('tLight').setAttribute('aria-pressed',t==='light');document.getElementById('tDark').setAttribute('aria-pressed',t==='dark');
+ try{localStorage.setItem('mg-theme',t)}catch(e){} render();}
+document.getElementById('tLight').onclick=()=>setTheme('light');document.getElementById('tDark').onclick=()=>setTheme('dark');
+const sel=document.getElementById('view');if(sel)sel.onchange=e=>{current=e.target.value;render();};
+let t0='light';try{t0=localStorage.getItem('mg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+setTheme(t0);
+</script>
+</body>
+</html>
