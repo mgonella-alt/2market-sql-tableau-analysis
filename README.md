@@ -10,7 +10,9 @@
 
 ## My approach
 
-This was my Course 1 project. I joined customers to their ad responses in a SQL view, then ranked the platforms within each country with a window function and recommended a different lead platform for each market. A follow-up in December 2026, done with Claude’s help, tested those gaps and found they could be chance. I changed the recommendation to income and household, which separate customers far more clearly.
+This was my Course 1 project. I joined customers to their ad responses in a SQL view, then ranked the platforms within each country with a window function and found that the leader changed from market to market. A follow-up in December 2026 tested those gaps and found they could be chance. The recommendation now rests on income and household, which separate customers far more clearly.
+
+*SQL scripts 01 and 02, the report and the original Tableau workbook are my own coursework. The web dashboard, deck and December 2026 follow-up were built with AI assistance (Claude). Figures checked against the source data.*
 
 ## At a glance
 
